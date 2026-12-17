@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${isEdit} ? 'Edit Employee - EMS' : 'Add Employee - EMS'">Employee Form - EMS</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page-shell page-shell-narrow">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">EMS</div>
+            <div>
+                <h1 th:text="${isEdit} ? 'Edit Employee' : 'Add New Employee'">Add New Employee</h1>
+                <p class="subtitle" th:text="${isEdit} ? 'Update employee profile and compensation details' : 'Create a new employee record'">
+                    Create a new employee record
+                </p>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <a th:href="@{/employees}" class="btn btn-secondary">Back to Directory</a>
+        </div>
+    </header>
+
+    <section class="panel form-panel">
+        <form th:action="@{${formAction}}" th:object="${employeeForm}" method="post" novalidate>
+            <div class="form-grid">
+                <div class="form-field">
+                    <label for="name">Full Name</label>
+                    <input id="name"
+                           type="text"
+                           th:field="*{name}"
+                           placeholder="e.g. Priya Sharma"
+                           maxlength="100"
+                           th:classappend="${#fields.hasErrors('name')} ? 'input-error' : ''">
+                    <p class="field-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Work Email</label>
+                    <input id="email"
+                           type="email"
+                           th:field="*{email}"
+                           placeholder="e.g. priya.sharma@company.com"
+                           maxlength="150"
+                           th:classappend="${#fields.hasErrors('email')} ? 'input-error' : ''">
+                    <p class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                </div>
+
+                <div class="form-field">
+                    <label for="department">Department</label>
+                    <input id="department"
+                           type="text"
+                           th:field="*{department}"
+                           placeholder="e.g. Engineering"
+                           maxlength="100"
+                           th:classappend="${#fields.hasErrors('department')} ? 'input-error' : ''">
+                    <p class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></p>
+                </div>
+
+                <div class="form-field">
+                    <label for="salary">Annual Salary (USD)</label>
+                    <input id="salary"
+                           type="number"
+                           step="0.01"
+                           min="0"
+                           th:field="*{salary}"
+                           placeholder="e.g. 95000.00"
+                           th:classappend="${#fields.hasErrors('salary')} ? 'input-error' : ''">
+                    <p class="field-error" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></p>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a th:href="@{/employees}" class="btn btn-ghost">Cancel</a>
+                <button type="submit" class="btn btn-primary" th:text="${isEdit} ? 'Save Changes' : 'Create Employee'">
+                    Create Employee
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

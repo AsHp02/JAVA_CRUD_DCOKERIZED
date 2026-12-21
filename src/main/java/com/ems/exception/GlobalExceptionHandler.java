@@ -46,11 +46,10 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 "Request validation failed",
                 request.getRequestURI(),
-                fieldErrors
-        );
+                fieldErrors);
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler({ HttpMessageNotReadableException.class, MethodArgumentTypeMismatchException.class })
     public ResponseEntity<ApiErrorResponse> handleMalformedRequest(
             Exception ex,
             HttpServletRequest request) {
@@ -58,8 +57,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.BAD_REQUEST,
                 "Malformed request payload or invalid parameter type",
                 request.getRequestURI(),
-                null
-        );
+                null);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
@@ -70,10 +68,10 @@ public class GlobalExceptionHandler {
                 HttpStatus.CONFLICT,
                 "Database constraint violation while saving employee data",
                 request.getRequestURI(),
-                null
-        );
+                null);
     }
 
+    // jfbojbodcocadalklncjnojnff
     @ExceptionHandler(DataAccessException.class)
     public ResponseEntity<ApiErrorResponse> handleDatabaseError(
             DataAccessException ex,
@@ -82,8 +80,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Database error occurred while processing the request",
                 request.getRequestURI(),
-                null
-        );
+                null);
     }
 
     @ExceptionHandler(Exception.class)
@@ -94,8 +91,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "An unexpected error occurred",
                 request.getRequestURI(),
-                null
-        );
+                null);
     }
 
     private ResponseEntity<ApiErrorResponse> buildErrorResponse(
@@ -109,8 +105,7 @@ public class GlobalExceptionHandler {
                 status.getReasonPhrase(),
                 message,
                 path,
-                validationErrors
-        );
+                validationErrors);
         return ResponseEntity.status(status).body(body);
     }
 }

@@ -19,7 +19,12 @@ services:
       start_period: 20s
 
   app:
-    build: .
+    image: ashp19/myfirstdockerrepo
+    build:
+      context: .
+      platforms:
+        - linux/amd64
+        - linux/arm64
     container_name: ems-app
     depends_on:
       mysql:
